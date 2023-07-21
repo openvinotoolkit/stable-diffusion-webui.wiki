@@ -17,7 +17,7 @@ cd stable-diffusion-webui
 * Install OpenVINO in the same python environment by following the instructions [here](#install-openvino)
 * Set the environment variable COMMANDLINE_ARGS to `"--skip-torch-cuda-test --precision full --no-half" `. To access WebUI through a public URL from a remote machine, add additional arguments to COMMANDLINE_ARGS `"--listen --share"` 
 * Launch the WebUI by running `webui.sh` in Linux or `webui-user.bat` in windows
-* Use the OpenVINO custom script by following the instructions [here]()
+* Use the OpenVINO custom script by following the instructions [here](https://github.com/openvinotoolkit/stable-diffusion-webui/wiki/Custom-Scripts#accelerate-with-openvino)
 
 ## Installation Instructions
 
