@@ -1,6 +1,20 @@
 # Installing and Using Custom Scripts
 To install custom scripts, place them into the `scripts` directory and click the `Reload custom script` button at the bottom in the settings tab. Custom scripts will appear in the lower-left dropdown menu on the txt2img and img2img tabs after being installed. Below are some notable custom scripts created by Web UI users:
 
+## Accelerate with OpenVINO
+Launch the OpenVINO custom script by selecting "Accelerate with OpenVINO" in the dropdown menu.
+<details><summary>Example Screenshot: (Click to expand:)</summary>
+<img src="https://github.com/openvinotoolkit/stable-diffusion-webui/assets/8451615/7a175b75-0ddc-4f71-8a46-22dd7935aacf/stable-diffusion-webui-openvino.png" width="624" height="312" />
+</details>
+
+With OpenVINO custom scripts, below options can be configured: 
+* Device: With OpenVINO, the stable diffusion WebUI can be accelerated on Intel CPUs or GPUs. All the OpenVINO supported devices are listed in the Dropdown. Users can select the device of their choice for acceleration. When the user selects a new device, it is recommended to run a warm up iteration to precompile the model. 
+* Sampling method: OpenVINO acceleration uses Hugging Face Diffusers library. We use equivalent sampling methods from diffusers and a few popular sampling methods are validated. We recommend checking the "Override the sampling selection from the main UI" as some of the sampling methods from the main UI are not supported yet and will fallback to 'Euler a' sampling method. 
+* Caching: OpenVINO supports caching of the compiled models for subsequent uses of the same model. This reduces the warm up time significantly. It is recommended to enable this setting.
+* Warm up Run: It is recommended to run a warmup iteration for performance measurements. It may take between 1-2 minutes to run a warm-up iteration, depending on the system configuration. It is recommended to run a warm up iteration if the user selects a new device, resolution, or batch size. In future, we will be adding support dynamic shapes and warm up run for intermediate changes will not be required. 
+<details><summary>Example Screenshot of the configuration: (Click to expand:)</summary>
+<img width="470" alt="openvino-configuration-screenshot" src="https://github.com/openvinotoolkit/stable-diffusion-webui/assets/8451615/f4bdb031-c162-4c57-8e42-4f59fc5ac1e0">
+</details>
 
 ## txt2img2img 
 https://github.com/ThereforeGames/txt2img2img
