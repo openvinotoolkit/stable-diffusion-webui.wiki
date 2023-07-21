@@ -36,7 +36,6 @@ Install PyTorch from PyPi using `pip install torch`
 PyTorch doesn't support torch.compile officially on windows yet. However, the below workaround can be used to leverage torch.compile feature on windows:
 
 * Install the validated PyTorch nightly wheel file (2.1.0.dev20230713) from [here](https://download.pytorch.org/whl/nightly/cpu/torch-2.1.0.dev20230713%2Bcpu-cp38-cp38-win_amd64.whl)
-**[Add instruction]**
 * Update the file at <conda_env_root>/Lib/site-packages/torch/_dynamo/eval_frames.py
 * Find the function called "check_if_dynamo_supported()" which looks like this (line 484):
 ```bash 
