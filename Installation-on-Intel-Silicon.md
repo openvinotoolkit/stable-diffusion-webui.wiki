@@ -63,7 +63,7 @@ OpenVINO with torch.compile support is now available in preview in the OpenVINO 
 #### Build and install from source:
 OpenVINO can also be built from source using the instructions provided [here](https://github.com/openvinotoolkit/openvino/blob/master/docs/dev/build.md)
 
-## Supported Features
+## Known Issues
 
-### Limitations
+* Changing the sampling method to DPM++ or Karras methods seems to recompile the model due to some modifications it makes to the graph. It is recommended to exclude the time for first image generation for any performance measurements
 
