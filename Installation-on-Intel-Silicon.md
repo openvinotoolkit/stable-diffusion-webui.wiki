@@ -7,6 +7,9 @@ Stable Diffusion WebUI can now be run on hardware like Intel CPUs and GPUs (both
 OpenVINO support is provided through a custom script [Link to custom scripts]. The custom script uses PyTorch's torch.compile feature and HuggingFace Diffusers library for improved performance. Below are the instructions to get started:
 
 * If you are familiar with the Automatic1111 workflow, use this fork from OpenVINOToolKit instead of Automatic1111 and follow the [instructions](https://github.com/AUTOMATIC1111/stable-diffusion-webui#installation-and-running). Alternatively, follow the below instructions
+
+### Linux
+
 ```bash
 python -m venv sd_env
 source sd_env/bin/activate
@@ -16,7 +19,35 @@ cd stable-diffusion-webui
 * Install the prerequisites by following the instructions [here](#prerequisites)
 * Install OpenVINO in the same python environment by following the instructions [here](#install-openvino)
 * Set the environment variable COMMANDLINE_ARGS to `"--skip-torch-cuda-test --precision full --no-half" `. To access WebUI through a public URL from a remote machine, add additional arguments to COMMANDLINE_ARGS `"--listen --share"` 
-* Launch the WebUI by running `webui.sh` in Linux or `webui-user.bat` in windows
+* Launch the WebUI by running `webui.sh`
+* Use the OpenVINO custom script by following the instructions [here](https://github.com/openvinotoolkit/stable-diffusion-webui/wiki/Custom-Scripts#accelerate-with-openvino)
+
+### Windows
+
+```bash
+python -m venv sd_env
+sd_env\Scripts\activate
+git clone -b openvino_custom_scripts https://github.com/openvinotoolkit/stable-diffusion-webui.git
+cd stable-diffusion-webui
+```
+* Install OpenVINO in the same python environment by following the instructions [here](#install-openvino)
+* In `stable-diffusion-webui` directory, update `webui-user.bat` file so it should look like below
+```bat
+@echo off
+
+set PYTHON=
+set GIT=
+set VENV_DIR=-
+set COMMANDLINE_ARGS=--skip-torch-cuda-test --precision full --no-half
+set PYTORCH_TRACING_MODE=TORCHFX
+
+call webui.bat
+```
+* Launch the WebUI for the first time by running `webui-user.bat`. It should install the prerequisites.
+* Once it is done installing all prerequisites, terminate WebUI using `CTRL+C`.
+* Install the additional prerequisites by following the instructions [here](#prerequisites)
+* Add `--skip-prepare-environment` argument to the COMMANDLINE_ARGS variable in `webui-user.bat` file. To access WebUI through a public URL from a remote machine, add additional arguments to COMMANDLINE_ARGS `"--listen --share"` 
+* Launch the WebUI again by running `webui-user.bat`
 * Use the OpenVINO custom script by following the instructions [here](https://github.com/openvinotoolkit/stable-diffusion-webui/wiki/Custom-Scripts#accelerate-with-openvino)
 
 ## Installation Instructions
