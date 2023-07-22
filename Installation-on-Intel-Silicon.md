@@ -6,7 +6,7 @@ Stable Diffusion WebUI can now be run on hardware like Intel CPUs and GPUs (both
 
 OpenVINO support is provided through a custom script [Link to custom scripts]. The custom script uses PyTorch's torch.compile feature and HuggingFace Diffusers library for improved performance. Below are the instructions to get started:
 
-* If you are familiar with the Automatic1111 workflow, use this fork from OpenVINOToolKit instead of Automatic1111 and follow the [instructions](https://github.com/AUTOMATIC1111/stable-diffusion-webui#installation-and-running). Alternatively, follow the below instructions
+* If you are familiar with the Automatic1111 workflow, use this [fork](https://github.com/openvinotoolkit/stable-diffusion-webui/tree/openvino_custom_scripts) from OpenVINOToolKit instead of Automatic1111 and follow the [instructions](https://github.com/AUTOMATIC1111/stable-diffusion-webui#installation-and-running). Alternatively, follow the below instructions:
 
 ### Linux
 
@@ -88,7 +88,7 @@ def check_if_dynamo_supported():
 ### Install OpenVINO:
 
 #### Install from Pypi:
-OpenVINO with torch.compile support is now available in preview in the OpenVINO prerelease package (version: **Add Version**). Install from Pypi: `pip install openvino-<version>`
+OpenVINO with torch.compile support is now available in preview in the OpenVINO prerelease package (version: **Add Version**). Download the prerelease package from [here](https://github.com/openvinotoolkit/openvino/releases). Install from Pypi using the command `pip install --pre openvino`
 
 #### Build and install from source:
 OpenVINO can also be built from source using the instructions provided [here](https://github.com/openvinotoolkit/openvino/blob/master/docs/dev/build.md)
