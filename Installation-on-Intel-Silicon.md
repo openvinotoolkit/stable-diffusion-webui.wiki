@@ -4,7 +4,7 @@ Stable Diffusion WebUI can now be run on hardware like Intel CPUs and GPUs (both
 
 ## Instructions to run WebUI with OpenVINO:
 
-OpenVINO support is provided through a custom script [Link to custom scripts]. The custom script uses PyTorch's torch.compile feature and HuggingFace Diffusers library for improved performance. Below are the instructions to get started:
+OpenVINO support is provided through a [custom script](https://github.com/openvinotoolkit/stable-diffusion-webui/blob/openvino_custom_scripts/scripts/openvino_accelerate.py). The custom script uses PyTorch's torch.compile feature and HuggingFace Diffusers library for improved performance. Below are the instructions to get started:
 
 * If you are familiar with the Automatic1111 workflow, use this [fork](https://github.com/openvinotoolkit/stable-diffusion-webui/tree/openvino_custom_scripts) from OpenVINOToolKit instead of Automatic1111 and follow the [instructions](https://github.com/AUTOMATIC1111/stable-diffusion-webui#installation-and-running). Alternatively, follow the below instructions:
 
@@ -15,10 +15,15 @@ python -m venv sd_env
 source sd_env/bin/activate
 git clone -b openvino_custom_scripts https://github.com/openvinotoolkit/stable-diffusion-webui.git
 cd stable-diffusion-webui
+
+export PYTORCH_TRACING_MODE=TORCHFX
+export COMMANDLINE_ARGS="--share --skip-torch-cuda-test --no-gradio-queue --precision full --no-half" 
+
 ```
 * Install the prerequisites by following the instructions [here](#prerequisites)
 * Install OpenVINO in the same python environment by following the instructions [here](#install-openvino)
-* Set the environment variable COMMANDLINE_ARGS to `"--skip-torch-cuda-test --precision full --no-half" `. To access WebUI through a public URL from a remote machine, add additional arguments to COMMANDLINE_ARGS `"--listen --share"` 
+* Set the environment variable COMMANDLINE_ARGS to `"--skip-torch-cuda-test --precision full --no-half" `. 
+* To access WebUI through a public URL from a remote machine, add additional arguments to COMMANDLINE_ARGS `"--listen --share"` 
 * Launch the WebUI by running `webui.sh`
 * Use the OpenVINO custom script by following the instructions [here](https://github.com/openvinotoolkit/stable-diffusion-webui/wiki/Custom-Scripts#accelerate-with-openvino)
 
