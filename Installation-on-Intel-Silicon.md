@@ -11,13 +11,14 @@ OpenVINO support is provided through a [custom script](https://github.com/openvi
 ### Linux
 
 ```bash
+# Make sure Python version is 3.10+
 python -m venv sd_env
 source sd_env/bin/activate
 git clone -b openvino_custom_scripts https://github.com/openvinotoolkit/stable-diffusion-webui.git
 cd stable-diffusion-webui
 
 export PYTORCH_TRACING_MODE=TORCHFX
-export COMMANDLINE_ARGS="--share --skip-torch-cuda-test --listen --precision full --no-half" 
+export COMMANDLINE_ARGS="--skip-torch-cuda-test --precision full --no-half --listen --share" 
 
 ```
 * Install the prerequisites by following the instructions [here](#prerequisites)
