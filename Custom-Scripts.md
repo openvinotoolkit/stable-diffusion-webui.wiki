@@ -11,9 +11,10 @@ With OpenVINO custom scripts, below options can be configured:
 * Device: With OpenVINO, the stable diffusion WebUI can be accelerated on Intel CPUs or GPUs. All the OpenVINO supported devices are listed in the Dropdown. Users can select the device of their choice for acceleration. When the user selects a new device, it is recommended to run a warm up iteration to precompile the model. 
 * Sampling method: OpenVINO acceleration uses Hugging Face Diffusers library. We use equivalent sampling methods from diffusers and a few popular sampling methods are validated. We recommend checking the "Override the sampling selection from the main UI" as some of the sampling methods from the main UI are not supported yet and will fallback to 'Euler a' sampling method. 
 * Caching: OpenVINO supports caching of the compiled models for subsequent uses of the same model. This reduces the warm up time significantly. It is recommended to enable this setting.
-* Warm up Run: It is recommended to run a warmup iteration for performance measurements. It may take between 1-2 minutes to run a warm-up iteration, depending on the system configuration. It is recommended to run a warm up iteration if the user selects a new device, resolution, or batch size. In future, we will be adding support dynamic shapes and warm up run for intermediate changes will not be required. 
+
+Note: OpenVINO applies optimizations and compiles the model for optimized performance. The compilation time may take between 1-2 minutes to run a warm-up iteration, depending on the system configuration. The model may be recompiled when the resolution, batch size, or device change. The model may also be recompiled by PyTorch when certain samplers such as DPM++ or Karras are selected. It is recommended to exclude the warm up time for any performance measurement. In future, we will be adding support dynamic shapes and warm up run for resolution and batch size changes will not be required.
 <details><summary>Example Screenshot of the configuration: (Click to expand:)</summary>
-<img width="470" alt="openvino-configuration-screenshot" src="https://github.com/openvinotoolkit/stable-diffusion-webui/assets/8451615/f4bdb031-c162-4c57-8e42-4f59fc5ac1e0">
+<img width="470" alt="webui_ui" src="https://github.com/openvinotoolkit/stable-diffusion-webui/assets/8451615/75eeffee-fa80-42f7-8e00-b639ec44feb3">
 </details>
 
 ## txt2img2img 
