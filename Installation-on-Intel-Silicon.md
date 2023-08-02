@@ -31,8 +31,6 @@ export COMMANDLINE_ARGS="--skip-torch-cuda-test --precision full --no-half --lis
 ### Windows
 
 ```bash
-python -m venv sd_env
-sd_env\Scripts\activate
 git clone -b openvino_custom_scripts https://github.com/openvinotoolkit/stable-diffusion-webui.git
 cd stable-diffusion-webui
 ```
@@ -43,7 +41,7 @@ cd stable-diffusion-webui
 
 set PYTHON=
 set GIT=
-set VENV_DIR=-
+set VENV_DIR=
 set COMMANDLINE_ARGS=--skip-torch-cuda-test --precision full --no-half
 set PYTORCH_TRACING_MODE=TORCHFX
 
@@ -51,8 +49,8 @@ call webui.bat
 ```
 * Launch the WebUI for the first time by running `webui-user.bat`. It should install the prerequisites.
 * Once it is done installing all prerequisites, terminate WebUI using `CTRL+C`.
-* Install the additional prerequisites by following the instructions [here](#prerequisites)
 * Add `--skip-prepare-environment` argument to the COMMANDLINE_ARGS variable in `webui-user.bat` file. To access WebUI through a public URL from a remote machine, add additional arguments to COMMANDLINE_ARGS `"--listen --share"` 
+* Install the additional prerequisites by following the instructions [here](#prerequisites)
 * Launch the WebUI again by running `webui-user.bat`
 * Use the OpenVINO custom script by following the instructions [here](https://github.com/openvinotoolkit/stable-diffusion-webui/wiki/Custom-Scripts#accelerate-with-openvino)
 
@@ -72,8 +70,8 @@ Install PyTorch from PyPi using `pip install torch`
 ##### Windows:
 PyTorch doesn't support torch.compile officially on windows yet. However, the below workaround can be used to leverage torch.compile feature on windows:
 
-* Install the validated PyTorch nightly wheel file (2.1.0.dev20230713) from [here](https://download.pytorch.org/whl/nightly/cpu/torch-2.1.0.dev20230713%2Bcpu-cp38-cp38-win_amd64.whl)
-* Update the file at <virtual_env_root>/Lib/site-packages/torch/_dynamo/eval_frames.py
+* Install the validated PyTorch nightly wheel file (2.1.0.dev20230713) from [here](https://download.pytorch.org/whl/nightly/cpu/torch-2.1.0.dev20230713%2Bcpu-cp310-cp310-win_amd64.whl)
+* Update the file at venv/Lib/site-packages/torch/_dynamo/eval_frames.py
 * Find the function called "check_if_dynamo_supported()" which looks like this (line 484):
 ```bash 
 def check_if_dynamo_supported():
