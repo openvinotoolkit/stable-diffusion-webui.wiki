@@ -20,13 +20,11 @@ cd stable-diffusion-webui
 export PYTORCH_TRACING_MODE=TORCHFX
 export COMMANDLINE_ARGS="--skip-torch-cuda-test --precision full --no-half --listen --share" 
 
+# Launch the WebUI
+./webui.sh 
+
 ```
-* Install the prerequisites by following the instructions [here](#prerequisites)
-* Install OpenVINO in the same python environment by following the instructions [here](#install-openvino)
-* Set the environment variable COMMANDLINE_ARGS to `"--skip-torch-cuda-test --precision full --no-half" `. 
-* To access WebUI through a public URL from a remote machine, add additional arguments to COMMANDLINE_ARGS `"--listen --share"` 
-* Launch the WebUI by running `webui.sh`
-* Use the OpenVINO custom script by following the instructions [here](https://github.com/openvinotoolkit/stable-diffusion-webui/wiki/Custom-Scripts#accelerate-with-openvino)
+* After launching the WebUI by running `./webui.sh`, Use the OpenVINO custom script by following the instructions [here](https://github.com/openvinotoolkit/stable-diffusion-webui/wiki/Custom-Scripts#accelerate-with-openvino)
 
 ### Windows
 
