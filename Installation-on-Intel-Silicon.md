@@ -2,6 +2,18 @@
 
 Stable Diffusion WebUI can now be run on hardware like Intel CPUs and GPUs (both integrated and discrete Graphics) with Intel® Distribution of OpenVINO™ toolkit. This is a preview support in active development and we actively welcome feedback and contributions from the community. 
 
+## Important Notes
+
+To achieve the best performance in WebUI on Windows, launch webui-user.bat using the following steps:
+* Launch command prompt as administrator
+* cd to stable-diffusion-webui directory
+* run webui-user.bat 
+
+Some features are not supported at the moment with OpenVINO acceleration script:
+* Hires Fix
+* Custom scripts
+* 768x768 with SD v1.5
+
 ## Instructions to run WebUI with OpenVINO:
 
 OpenVINO support is provided through a [custom script](https://github.com/openvinotoolkit/stable-diffusion-webui/blob/openvino_custom_scripts/scripts/openvino_accelerate.py). The custom script uses PyTorch's torch.compile feature and HuggingFace Diffusers library for improved performance. Below are the instructions to get started:
