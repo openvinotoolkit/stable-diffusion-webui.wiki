@@ -16,9 +16,9 @@ Some features are not supported at the moment with OpenVINO acceleration script:
 
 ## Instructions to run WebUI with OpenVINO:
 
-OpenVINO support is provided through a [custom script](https://github.com/openvinotoolkit/stable-diffusion-webui/blob/openvino_custom_scripts/scripts/openvino_accelerate.py). The custom script uses PyTorch's torch.compile feature and HuggingFace Diffusers library for improved performance. Below are the instructions to get started:
+OpenVINO support is provided through a [custom script](https://github.com/openvinotoolkit/stable-diffusion-webui/blob/master/scripts/openvino_accelerate.py). The custom script uses PyTorch's torch.compile feature and HuggingFace Diffusers library for improved performance. Below are the instructions to get started:
 
-* If you are familiar with the Automatic1111 workflow, use this [fork](https://github.com/openvinotoolkit/stable-diffusion-webui/tree/openvino_custom_scripts) from OpenVINOToolKit instead of Automatic1111 and follow the [instructions](https://github.com/AUTOMATIC1111/stable-diffusion-webui#installation-and-running). Alternatively, follow the below instructions:
+* If you are familiar with the Automatic1111 workflow, use this [fork](https://github.com/openvinotoolkit/stable-diffusion-webui/tree/master) from OpenVINOToolKit instead of Automatic1111 and follow the [instructions](https://github.com/AUTOMATIC1111/stable-diffusion-webui#installation-and-running). Alternatively, follow the below instructions:
 
 ### Linux
 
@@ -26,7 +26,7 @@ OpenVINO support is provided through a [custom script](https://github.com/openvi
 # Make sure Python version is 3.10+
 python -m venv sd_env
 source sd_env/bin/activate
-git clone -b openvino_custom_scripts https://github.com/openvinotoolkit/stable-diffusion-webui.git
+git clone https://github.com/openvinotoolkit/stable-diffusion-webui.git
 cd stable-diffusion-webui
 
 export PYTORCH_TRACING_MODE=TORCHFX
@@ -41,7 +41,7 @@ export COMMANDLINE_ARGS="--skip-torch-cuda-test --precision full --no-half --lis
 ### Windows
 
 ```bash
-git clone -b openvino_custom_scripts https://github.com/openvinotoolkit/stable-diffusion-webui.git
+git clone https://github.com/openvinotoolkit/stable-diffusion-webui.git
 cd stable-diffusion-webui
 ```
 * In `stable-diffusion-webui` directory, update `webui-user.bat` file so it should look like below
