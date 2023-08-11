@@ -106,6 +106,5 @@ OpenVINO can also be built from source using the instructions provided [here](ht
 ### Known Issues
 
 * Changing the sampling method to DPM++ or Karras methods recompiles the model due to some modifications it makes to the graph. It is recommended to exclude the time for first image generation for any performance measurements
-* [Stable Diffusion 1.5](https://huggingface.co/runwayml/stable-diffusion-v1-5) has known issues on discrete GPUs with resolutions larger than 728x728.
 * Regular [Stable Diffusion 2.1](https://huggingface.co/stabilityai/stable-diffusion-2-1) has known issues on discrete GPUs at this time. Please use the [Stable Diffusion 2.1-base](https://huggingface.co/stabilityai/stable-diffusion-2-1-base) version instead.
 
