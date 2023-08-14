@@ -8,14 +8,14 @@ Launch the OpenVINO custom script by selecting "Accelerate with OpenVINO" in the
 </details>
 
 With OpenVINO custom scripts, below options can be configured: 
+* Config files: A model checkpoint needs to be associated with a corresponding configuration file. Typically, the config files are automatically downloaded by diffusers library. However, if the origin of model checkpoints is different or if it is a custom checkpoint, the corresponding config file (in the '.yaml' format) needs to be placed in the 'configs' directory in the WebUI root.
 * Device: With OpenVINO, the stable diffusion WebUI can be accelerated on Intel CPUs or GPUs. All the OpenVINO supported devices are listed in the Dropdown. Users can select the device of their choice for acceleration. When the user selects a new device, it is recommended to run a warm up iteration to precompile the model. 
 * Sampling method: OpenVINO acceleration uses Hugging Face Diffusers library. We use equivalent sampling methods from diffusers and a few popular sampling methods are validated. We recommend checking the "Override the sampling selection from the main UI" as some of the sampling methods from the main UI are not supported yet and will fallback to 'Euler a' sampling method. 
 * Caching: OpenVINO supports caching of the compiled models for subsequent uses of the same model. This reduces the warm up time significantly. It is recommended to enable this setting.
 
 Note: OpenVINO applies optimizations and compiles the model for optimized performance. The compilation time may take between 1-2 minutes to run a warm-up iteration, depending on the system configuration. The model may be recompiled when the resolution, batch size, or device change. The model may also be recompiled by PyTorch when certain samplers such as DPM++ or Karras are selected. It is recommended to exclude the warm up time for any performance measurement. In future, we will be adding support dynamic shapes and warm up run for resolution and batch size changes will not be required.
 <details><summary>Example Screenshot of the configuration: (Click to expand:)</summary>
-<img width="470" alt="webui_ui" src="https://github.com/openvinotoolkit/stable-diffusion-webui/assets/8451615/75eeffee-fa80-42f7-8e00-b639ec44feb3">
-</details>
+<img width="470" alt="ov_custum_script_screenshot" src="https://github.com/openvinotoolkit/stable-diffusion-webui/assets/8451615/5a20195f-0492-4b85-b878-8efab29f6db0"> </details>
 
 ## txt2img2img 
 https://github.com/ThereforeGames/txt2img2img
