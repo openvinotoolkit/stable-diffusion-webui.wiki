@@ -31,7 +31,7 @@ cd stable-diffusion-webui
 * [从此处](https://download.pytorch.org/whl/nightly/cpu/torch-2.1.0.dev20230713%2Bcpu-cp310-cp310-win_amd64.whl) 下载经过验证的PyTorch预览版（2.1.0.dev20230713），并将其放入`stable-diffusion-webui`目录。
 * 在`stable-diffusion-webui`目录中，运行`first-time-runner.bat`。
 * 安装完成后，运行`torch-install.bat`。
-* 在所有WebUI环境条件安装完成后，启以管理员身份启动命令提示符并`cd`到`stable-diffusion-webui`目录。
+* 在所有WebUI环境条件安装完成后，以管理员身份启动命令提示符并 `cd` 到 `stable-diffusion-webui` 目录。
 * 运行`webui-user.bat`。
 * 按照[此处的说明](https://github.com/openvinotoolkit/stable-diffusion-webui/wiki/Custom-Scripts#accelerate-with-openvino)使用OpenVINO的自定义脚本。
 
