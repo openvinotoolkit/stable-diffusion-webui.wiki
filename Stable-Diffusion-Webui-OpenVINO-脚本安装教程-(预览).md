@@ -38,9 +38,9 @@ cd stable-diffusion-webui
 
 
 
-PyTorch 目前在Windows上尚未官方支持torch.compile。然而，以下方法可以在Windows上利用该功能（或使用torch-install.bat 自动更改`eval_frames.py`文件 ）：
+PyTorch 目前在Windows上尚未官方支持torch.compile。使用以下方法可以在Windows上利用该功能（或使用torch-install.bat 自动更改`eval_frames.py`文件 ）：
 * [从此处](https://download.pytorch.org/whl/nightly/cpu/torch-2.1.0.dev20230713%2Bcpu-cp310-cp310-win_amd64.whl) 下载经过验证的PyTorch预览版（2.1.0.dev20230713）
-* 更新文件venv/Lib/site-packages/torch/_dynamo/eval_frames.py。
+* 更改文件venv/Lib/site-packages/torch/_dynamo/eval_frames.py。
 * 找到名为check_if_dynamo_supported()的函数，位于该函数的前两行注释掉。
 ```bash 
 def check_if_dynamo_supported():
