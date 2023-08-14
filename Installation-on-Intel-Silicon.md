@@ -40,27 +40,17 @@ export COMMANDLINE_ARGS="--skip-torch-cuda-test --precision full --no-half --lis
 
 ### Windows
 
-```bash
+* Download Git and Python 3.10
+
+```bat
 git clone https://github.com/openvinotoolkit/stable-diffusion-webui.git
 cd stable-diffusion-webui
 ```
-* In `stable-diffusion-webui` directory, update `webui-user.bat` file so it should look like below
-```bat
-@echo off
-
-set PYTHON=
-set GIT=
-set VENV_DIR=
-set COMMANDLINE_ARGS=--skip-torch-cuda-test --precision full --no-half
-set PYTORCH_TRACING_MODE=TORCHFX
-
-call webui.bat
-```
-* Launch the WebUI for the first time by running `webui-user.bat`. It should install the prerequisites.
-* Once it is done installing all prerequisites, terminate WebUI using `CTRL+C`.
-* Add `--skip-prepare-environment` argument to the COMMANDLINE_ARGS variable in `webui-user.bat` file. To access WebUI through a public URL from a remote machine, add additional arguments to COMMANDLINE_ARGS `"--listen --share"` 
-* Install the additional prerequisites by following the instructions [here](#prerequisites)
-* Launch the WebUI again by running `webui-user.bat`
+* Download the validated PyTorch nightly wheel file (2.1.0.dev20230713) from [here](https://download.pytorch.org/whl/nightly/cpu/torch-2.1.0.dev20230713%2Bcpu-cp310-cp310-win_amd64.whl) and drop it into `stable-diffusion-webui` directory
+* In `stable-diffusion-webui` directory, launch `first-time-runner.bat`.
+* After prerequisites are installed, launch `torch-install.bat`.
+* After installation is completed, launch an admin command prompt and cd to `stable-diffusion-webui`
+* Run `webui-user.bat`
 * Use the OpenVINO custom script by following the instructions [here](https://github.com/openvinotoolkit/stable-diffusion-webui/wiki/Custom-Scripts#accelerate-with-openvino)
 
 ## Installation Instructions
