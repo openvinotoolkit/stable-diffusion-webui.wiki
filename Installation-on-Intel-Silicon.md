@@ -53,6 +53,8 @@ cd stable-diffusion-webui
 * Run `webui-user.bat`
 * Use the OpenVINO custom script by following the instructions [here](https://github.com/openvinotoolkit/stable-diffusion-webui/wiki/Custom-Scripts#accelerate-with-openvino)
 
+Note: The steps above will create a virtual environment and install the required packages into this environment. If you want to use your own virtual environment to run Stable Diffusion WebUI, please update `VENV_DIR=` lines to `VENV_DIR=-` in `first-time-runner.bat` and `torch-install.ps1` files.
+
 ## Installation Instructions
 
 ### Prerequisites
@@ -64,26 +66,7 @@ OpenVINO is integrated as a TorchDynamo backend in PyTorch and can be leveraged 
 Install PyTorch from PyPi using `pip install torch`
 
 ##### Windows:
-PyTorch doesn't support torch.compile officially on windows yet. However, the below workaround can be used to leverage torch.compile feature on windows:
-
-* Install the validated PyTorch nightly wheel file (2.1.0.dev20230713) from [here](https://download.pytorch.org/whl/nightly/cpu/torch-2.1.0.dev20230713%2Bcpu-cp310-cp310-win_amd64.whl)
-* Update the file at venv/Lib/site-packages/torch/_dynamo/eval_frames.py
-* Find the function called "check_if_dynamo_supported()" which looks like this (line 484):
-```bash 
-def check_if_dynamo_supported():
-    if sys.platform == "win32":
-        raise RuntimeError("Windows not yet supported for torch.compile")
-    if sys.version_info >= (3, 11):
-        raise RuntimeError("Python 3.11+ not yet supported for torch.compile")
-```
-* Comment out the first two lines of this function. It should look like this:
-``` bash 
-def check_if_dynamo_supported():
-    #if sys.platform == "win32":
-    #    raise RuntimeError("Windows not yet supported for torch.compile")
-    if sys.version_info >= (3, 11):
-        `raise RuntimeError("Python 3.11+ not yet supported for torch.compile")
-```
+PyTorch doesn't support torch.compile officially on windows yet. Launching `torch-install.bat` will install PyTorch and enable torch.compile for OpenVINO backend.
  
 ### Install OpenVINO:
 
