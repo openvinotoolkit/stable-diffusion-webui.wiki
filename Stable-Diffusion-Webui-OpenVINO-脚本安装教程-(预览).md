@@ -21,7 +21,7 @@ Stable Diffusion Webui 现在可以使用Intel® Distribution of OpenVINO™ 在
 
 Windows:
 
-* 下载并安装 [Python 3.10.6](https://www.python.org/ftp/python/3.10.6/python-3.10.6-amd64.exe) (勾上 **Add to PATH**) 和 [git](https://github.com/git-for-windows/git/releases/download/v2.39.2.windows.1/Git-2.39.2-64-bit.exe)
+* 下载并安装 [git](https://github.com/git-for-windows/git/releases/download/v2.39.2.windows.1/Git-2.39.2-64-bit.exe) 和 [Python 3.10.6](https://www.python.org/ftp/python/3.10.6/python-3.10.6-amd64.exe) (勾上 **Add to PATH**) 
 
 ```bat
 git clone https://github.com/openvinotoolkit/stable-diffusion-webui.git
