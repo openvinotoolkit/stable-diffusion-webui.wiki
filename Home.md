@@ -10,6 +10,7 @@
 - [Install and run on AMD GPUs](Install-and-Run-on-AMD-GPUs)
 - [Install and run on Apple Silicon](Installation-on-Apple-Silicon) 
 - [Install and run on Intel Silicon](Installation-on-Intel-Silicon)
+- [安装 Intel OpenVINO 加速脚本 (预览版)](https://github.com/openvinotoolkit/stable-diffusion-webui/wiki/Stable-Diffusion-Webui-OpenVINO-%E8%84%9A%E6%9C%AC%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B-(%E9%A2%84%E8%A7%88))
 - [Command Line Arguments and Settings](Command-Line-Arguments-and-Settings)
 - [Optimizations](Optimizations)
 - [Custom scripts](Custom-Scripts)
