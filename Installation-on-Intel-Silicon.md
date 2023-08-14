@@ -55,6 +55,10 @@ cd stable-diffusion-webui
 
 Note: The steps above will create a virtual environment and install the required packages into this environment. If you want to use your own virtual environment to run Stable Diffusion WebUI, please update `VENV_DIR=` lines to `VENV_DIR=-` in `first-time-runner.bat` and `torch-install.ps1` files.
 
+### Enabling Public Access
+
+To enable public access, please add "--share --listen" arguments into the `COMMANLINE_ARGUMENTS` variable (On Windows, you can do this by updating `webui-user.bat` file).
+
 ## Installation Instructions
 
 ### Prerequisites
