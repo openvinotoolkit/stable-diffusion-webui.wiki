@@ -30,7 +30,7 @@ git clone https://github.com/openvinotoolkit/stable-diffusion-webui.git
 cd stable-diffusion-webui
 
 export PYTORCH_TRACING_MODE=TORCHFX
-export COMMANDLINE_ARGS="--skip-torch-cuda-test --precision full --no-half --listen --share" 
+export COMMANDLINE_ARGS="--skip-torch-cuda-test --precision full --no-half" 
 
 # Launch the WebUI
 ./webui.sh 
