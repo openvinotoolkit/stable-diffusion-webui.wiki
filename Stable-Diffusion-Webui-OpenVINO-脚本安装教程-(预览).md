@@ -15,7 +15,6 @@ Stable Diffusion Webui 现在可以使用Intel® Distribution of OpenVINO™ 在
 
 * hires fix
 * custom scripts
-* SD v1.5 768x768 (目前已修复, 等待OpenVINO 更新)
 
 ## 安装说明
 
@@ -26,11 +25,10 @@ Windows:
 ```bat
 git clone https://github.com/openvinotoolkit/stable-diffusion-webui.git
 cd stable-diffusion-webui
+first-time-runner.bat
+torch-install.bat
 ```
 
-* [从此处](https://download.pytorch.org/whl/nightly/cpu/torch-2.1.0.dev20230713%2Bcpu-cp310-cp310-win_amd64.whl) 下载经过验证的PyTorch预览版（2.1.0.dev20230713），并将其放入`stable-diffusion-webui`目录。
-* 在`stable-diffusion-webui`目录中，运行`first-time-runner.bat`。
-* 安装完成后，运行`torch-install.bat`。
 * 在所有WebUI环境条件安装完成后，以管理员身份启动命令提示符并 `cd` 到 `stable-diffusion-webui` 目录。
 * 运行`webui-user.bat`。
 * 按照[此处的说明](https://github.com/openvinotoolkit/stable-diffusion-webui/wiki/Custom-Scripts#accelerate-with-openvino)使用OpenVINO的自定义脚本。
