@@ -12,7 +12,7 @@ To achieve the best performance in WebUI on Windows, launch webui-user.bat using
 Some features are not supported at the moment with OpenVINO acceleration script:
 * Hires Fix
 * Other custom scripts
-* 768x768 with SD v1.5
+
 
 ## Instructions to run WebUI with OpenVINO:
 
@@ -40,7 +40,7 @@ export COMMANDLINE_ARGS="--skip-torch-cuda-test --precision full --no-half"
 
 ### Windows
 
-* Download Git and Python 3.10
+* Download and install [git](https://github.com/git-for-windows/git/releases/download/v2.39.2.windows.1/Git-2.39.2-64-bit.exe) and [Python 3.10.6](https://www.python.org/ftp/python/3.10.6/python-3.10.6-amd64.exe) (tick **Add to PATH**) 
 
 ```bat
 git clone https://github.com/openvinotoolkit/stable-diffusion-webui.git
