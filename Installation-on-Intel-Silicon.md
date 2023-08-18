@@ -78,3 +78,8 @@ OpenVINO can also be built from source using the instructions provided [here](ht
 * Changing the sampling method to DPM++ or Karras methods recompiles the model due to some modifications it makes to the graph. It is recommended to exclude the time for first image generation for any performance measurements
 * Regular [Stable Diffusion 2.1](https://huggingface.co/stabilityai/stable-diffusion-2-1) has known issues on discrete GPUs at this time. Please use the [Stable Diffusion 2.1-base](https://huggingface.co/stabilityai/stable-diffusion-2-1-base) version instead.
 
+#### Steps to Load stabilityai/stable-diffusion-2-1-base
+* Download the [v2-1_512-ema-pruned.safetensors](https://huggingface.co/stabilityai/stable-diffusion-2-1-base/blob/main/v2-1_512-ema-pruned.safetensors) file and drop it into the 'stable-diffusion-webui/models/Stable-diffusion' folder.
+* Download the [v2-inferece.yaml](https://raw.githubusercontent.com/Stability-AI/stablediffusion/main/configs/stable-diffusion/v2-inference.yaml) file and drop it into the `stable-diffusion-webui/configs` folder.
+* After launching WebUI, choose `v2-1_512-ema-pruned model`, and also choose `v2-inference.yaml` as the local config file from the dropdown menu under "Select a local config for the model from the configs directory of the webui root".
+
