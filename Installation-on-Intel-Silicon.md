@@ -45,12 +45,6 @@ export COMMANDLINE_ARGS="--skip-torch-cuda-test --precision full --no-half"
 ```bat
 git clone https://github.com/openvinotoolkit/stable-diffusion-webui.git
 cd stable-diffusion-webui
-first-time-runner.bat
-torch-install.bat
-```
-* After installation is completed, launch an admin command prompt and cd to `stable-diffusion-webui`
-* Run `webui-user.bat` as below
-```
 webui-user.bat
 ```
 * Use the OpenVINO custom script by following the instructions [here](https://github.com/openvinotoolkit/stable-diffusion-webui/wiki/Custom-Scripts#accelerate-with-openvino)
